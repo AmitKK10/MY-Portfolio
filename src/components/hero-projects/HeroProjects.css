@@ -1,0 +1,197 @@
+/* Main Container */
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Image Mask */
+.mask {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* Background Image with Blur */
+.hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  position: relative;
+  z-index: 1;
+  animation: fadeIn 2s ease-in-out;
+  filter: blur(2px);
+}
+
+/* Dark Overlay */
+.mask::after {
+  content: "";
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: black;
+  opacity: 0.5;
+  z-index: 2;
+}
+
+/* Content on Top of Image - Centered */
+.content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  text-align: center;
+  z-index: 10;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: slideUp 1.5s ease-out;
+}
+
+/* Text Styling */
+.content p {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: #f3dc01;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.6);
+  animation: fadeIn 2s ease-in-out;
+}
+
+/* Glowing / Shimmering Text Animation */
+.content h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(90deg, #facc15, #ffffff, #facc15);
+  background-size: 200%;
+  
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 3s linear infinite, bounceIn 1s ease-out;
+}
+
+/* Buttons */
+.btn {
+  padding: 12px 24px;
+  margin: 10px 5px;
+  background-color: #ed0202;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 500;
+  transition: background-color 0.3s ease;
+  animation: fadeIn 4s ease-in-out;
+}
+
+.btn:hover {
+  background-color: #007acc;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .content p {
+      font-size: 1.2rem;
+  }
+
+  .content h1 {
+      font-size: 2rem;
+  }
+
+  .btn {
+      padding: 10px 20px;
+      margin: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .content p {
+      font-size: 1rem;
+  }
+
+  .content h1 {
+      font-size: 1.5rem;
+  }
+
+  .btn {
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      margin: 6px;
+  }
+}
+
+/* Keyframe Animations */
+@keyframes fadeIn {
+  from {
+      opacity: 0;
+      transform: translateY(20px);
+  }
+  to {
+      opacity: 1;
+      transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+      transform: translate(-50%, 50%);
+      opacity: 0;
+  }
+  to {
+      transform: translate(-50%, -50%);
+      opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -100%; }
+  100% { background-position: 100%; }
+}
+
+@keyframes bounceIn {
+  0% {
+      transform: scale(0.5);
+      opacity: 0;
+  }
+  60% {
+      transform: scale(1.1);
+      opacity: 1;
+  }
+  100% {
+      transform: scale(1);
+  }
+}
+
+.content h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  border-right: 3px solid #facc15; /* Blinking cursor */
+  width: 0;
+  animation:
+    typing 3.5s steps(30, end) forwards,
+    blinkCursor 0.75s step-end infinite;
+}
+
+/* Typing effect */
+@keyframes typing {
+from { width: 0; }
+to { width: 100%; }
+}
+
+/* Blinking cursor */
+@keyframes blinkCursor {
+0%   { border-color: #000000; }
+75%  { border-color: #000000; }
+50%  { border-color: transparent; }
+100% { border-color: transparent; }
+}
